@@ -1,9 +1,11 @@
 package pageobject;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 
 public class MainPage {
 
+    public WebDriver driver;
     //URL страницы
     private final String MAIN_URL = "https://stellarburgers.education-services.ru/";
     //кнопка "Личный кабинет"
@@ -42,5 +44,10 @@ public class MainPage {
     private final By SAUCES = By.xpath(".//span[text()='Соусы']");
     //кнопка "Начинки"
     private final By FILLINGS = By.xpath(".//span[text()='Начинки']");
+
+    public MainPage(WebDriver driver){
+        this.driver = driver;
+    }
+
 
 }
