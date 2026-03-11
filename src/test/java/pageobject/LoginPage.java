@@ -1,5 +1,6 @@
 package pageobject;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -18,4 +19,32 @@ public class LoginPage {
     //кнопка "Восстановить пароль"
     private final By RECOVER_PASSWORD = By.xpath(".//a[text()='Восстановить пароль']");
 
+    public LoginPage (WebDriver driver){
+        this.driver = driver;
+    }
+
+    @Step ("Заполняем поле Email")
+    public void fillEmail (String email){
+        driver.findElement(EMAIL).sendKeys(email);
+    }
+
+    @Step ("Заполняем поле Пароль")
+    public void fillPassword (String password){
+        driver.findElement(PASSWORD).sendKeys(password);
+    }
+
+    @Step ("Нажимаем на кнопку Войти")
+    public void clickEnterButton() {
+        driver.findElement(ENTER_BUTTON).click();
+    }
+
+    @Step ("Нажимаем на ссылку Зарегистрироваться")
+    public void clickRegistration() {
+        driver.findElement(REGISTRATION).click();
+    }
+
+    @Step ("Нажимаем на ссылку Восстановить пароль")
+    public void clickRecoverPassword(){
+        driver.findElement(RECOVER_PASSWORD).click();
+    }
 }

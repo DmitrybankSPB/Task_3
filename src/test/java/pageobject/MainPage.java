@@ -1,5 +1,6 @@
 package pageobject;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -25,6 +26,41 @@ public class MainPage {
 
     public MainPage(WebDriver driver){
         this.driver = driver;
+    }
+
+    @Step ("Переходим на главную страницу")
+    public void openMainPage(){
+        driver.get(MAIN_URL);
+    }
+
+    @Step ("Нажимаем на Войти в аккаунт")
+    public void clickLogInToAccount(){
+        driver.findElement(LOG_IN_TO_ACCOUNT).click();
+    }
+
+    @Step ("Нажимаем на Личный Кабинет")
+    public void clickPersonalCabinet(){
+        driver.findElement(PERSONAL_CABINET).click();
+    }
+
+    @Step ("Нажимаем на Конструктор")
+    public void clickConstructor(){
+        driver.findElement(CONSTRUCTOR).click();
+    }
+
+    @Step ("Выбираем раздел булки")
+    public void clickBuns() {
+        driver.findElement(BUNS).click();
+    }
+
+    @Step ("Выбираем раздел Соусы")
+    public void clickSauces() {
+        driver.findElement(SAUCES).click();
+    }
+
+    @Step ("Выбираем раздел Начинки")
+    public void clickFillings(){
+        driver.findElement(FILLINGS).click();
     }
 
 
