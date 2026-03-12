@@ -56,4 +56,14 @@ public class RegisterPage {
         wait.until(ExpectedConditions.visibilityOfElementLocated(REGISTRATION_BUTTON));
     }
 
+    @Step ("Ждем появления ошибки Некорректный пароль")
+    public void waitWrongPasswordMistake(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(WRONG_PASSWORD));
+    }
+
+    @Step ("Получаем текст ошибки короткого пароля")
+    public String getTooShortPasswordText(){
+        return driver.findElement(WRONG_PASSWORD).getText();
+    }
+
 }

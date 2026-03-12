@@ -1,5 +1,6 @@
 package tests;
 
+import io.restassured.RestAssured;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
@@ -11,6 +12,7 @@ public abstract class BaseTest {
 
     @BeforeEach
     void setUp() {
+        RestAssured.baseURI = "https://stellarburgers.education-services.ru";
         driver = WebDriverFactory.createDriver();
     }
 

@@ -49,11 +49,38 @@ public class RegistrationTests extends BaseTest{
         Assertions.assertTrue(objLoginPage.isEnterButtonDisplayed());
     }
 
+
+    @Test
+    @DisplayName("Проверяем ошибку короткого пароля")
+    public void tooShortPasswordRegistration(){
+        createUser = UserGenerator.randomUser();
+        String shortPassword = "qwe1";
+
+        MainPage objMainPage = new MainPage(driver);
+        objMainPage.openMainPage();
+        objMainPage.waitMainPageLoad();
+        objMainPage.clickPersonalCabinet();
+
+        LoginPage objLoginPage = new LoginPage(driver);
+        objLoginPage.waitForLoginPage();
+        objLoginPage.clickRegistration();
+
+        RegisterPage objRegisterPage = new RegisterPage(driver);
+        objRegisterPage.waitRegisterPage();
+        objRegisterPage.fillName(createUser.getName());
+        objRegisterPage.fillEmail(createUser.getEmail());
+        objRegisterPage.fillPassword(shortPassword);
+        objRegisterPage.clickRegisterButton();
+        objRegisterPage.waitWrongPasswordMistake();
+
+        Assertions.assertEquals("Некорректный пароль", objRegisterPage.getTooShortPasswordText());
+    }
+
     @AfterEach
     void deleteUser(){
         if (createUser!=null) {
 
-            try{
+
                 LoginUserApi loginUserApi = new LoginUserApi();
                 loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword());
                 Response response = loginUserApi.loginUser(loginUser);
@@ -64,8 +91,7 @@ public class RegistrationTests extends BaseTest{
                     createUserApi.deleteUser(accessToken);
                 }
             }
-            catch (Exception ignored) {}
         }
-    }
-
 }
+
+
