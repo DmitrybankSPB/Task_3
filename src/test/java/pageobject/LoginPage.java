@@ -3,10 +3,16 @@ package pageobject;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginPage {
 
-    public WebDriver driver;
+    private WebDriver driver;
+    private WebDriverWait wait;
 
     //поле ввода "Email"
     private final By EMAIL = By.xpath(".//label[text()='Email']/following-sibling::input");
@@ -21,6 +27,7 @@ public class LoginPage {
 
     public LoginPage (WebDriver driver){
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
     @Step ("Заполняем поле Email")
@@ -46,5 +53,20 @@ public class LoginPage {
     @Step ("Нажимаем на ссылку Восстановить пароль")
     public void clickRecoverPassword(){
         driver.findElement(RECOVER_PASSWORD).click();
+    }
+
+    @Step ("Получаем URL страницы логина")
+    public String getLoginPageUrl(){
+        return driver.getCurrentUrl();
+    }
+
+    @Step ("Проверяем, что кнопка Войти отображается")
+    public boolean isEnterButtonDisplayed(){
+        return driver.findElement(ENTER_BUTTON).isDisplayed();
+    }
+
+    @Step ("Ожидаем загрузку страницы логина")
+    public void waitForLoginPage(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(ENTER_BUTTON));
     }
 }

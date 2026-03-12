@@ -3,10 +3,16 @@ package pageobject;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class MainPage {
 
-    public WebDriver driver;
+    private WebDriver driver;
+    private WebDriverWait wait;
+
     //URL страницы
     private final String MAIN_URL = "https://stellarburgers.education-services.ru/";
     //кнопка "Личный кабинет"
@@ -26,6 +32,7 @@ public class MainPage {
 
     public MainPage(WebDriver driver){
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
     @Step ("Переходим на главную страницу")
@@ -63,5 +70,13 @@ public class MainPage {
         driver.findElement(FILLINGS).click();
     }
 
+    @Step ("Нажимаем на иконку STELLAR BURGERS")
+    public void clickStellarBurges(){
+        driver.findElement(STELLAR_BURGERS).click();
+    }
 
+    @Step ("Ожидаем загрузки Главной страницы")
+    public void waitMainPageLoad(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(PERSONAL_CABINET));
+    }
 }

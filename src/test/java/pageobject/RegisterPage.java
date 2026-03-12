@@ -1,11 +1,17 @@
 package pageobject;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class RegisterPage {
 
-    public WebDriver driver;
+    private WebDriver driver;
+    private WebDriverWait wait;
 
     //поле ввода "Имя"
     private final By NAME = By.xpath(".//label[text()='Имя']/following-sibling::input");
@@ -20,5 +26,34 @@ public class RegisterPage {
     //кнопка "Войти" в форме регистрации
     private final By ENTER_REGISTRATION = By.xpath(".//p[text()='Уже зарегистрированы?']/a");
 
+    public RegisterPage (WebDriver driver){
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+    }
+
+    @Step("Заполняем поле Имя")
+    public void fillName (String name){
+        driver.findElement(NAME).sendKeys(name);
+    }
+
+    @Step("Заполняем поле Email")
+    public void fillEmail (String email){
+        driver.findElement(EMAIL).sendKeys(email);
+    }
+
+    @Step ("Заполняем поле Пароль")
+    public void fillPassword (String password){
+        driver.findElement(PASSWORD).sendKeys(password);
+    }
+
+    @Step ("Нажимаем на кнопку Зарегистрироваться")
+    public void clickRegisterButton(){
+        driver.findElement(REGISTRATION_BUTTON).click();
+    }
+
+    @Step ("Ожидаем загрузку страницы регистрации")
+    public void waitRegisterPage(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(REGISTRATION_BUTTON));
+    }
 
 }
