@@ -66,4 +66,10 @@ public class RegisterPage {
         return driver.findElement(WRONG_PASSWORD).getText();
     }
 
+    @Step ("Нажимаем на ссылку Войти")
+    public void clickEnterLink(){
+        driver.findElement(ENTER_REGISTRATION).click();
+    }
+
+
 }

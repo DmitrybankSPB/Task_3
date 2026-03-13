@@ -12,7 +12,8 @@ import org.junit.jupiter.api.Test;
 import pageobject.LoginPage;
 import pageobject.MainPage;
 import pageobject.RegisterPage;
-import utils.UserGenerator;
+
+import java.util.UUID;
 
 
 public class RegistrationTests extends BaseTest{
@@ -26,7 +27,7 @@ public class RegistrationTests extends BaseTest{
     @DisplayName("Проверка регистрации нового пользователя")
     public void registration(){
 
-        createUser = UserGenerator.randomUser();
+        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "Password123", "Ivan");
 
         MainPage objMainPage = new MainPage(driver);
         objMainPage.openMainPage();
@@ -53,8 +54,7 @@ public class RegistrationTests extends BaseTest{
     @Test
     @DisplayName("Проверяем ошибку короткого пароля")
     public void tooShortPasswordRegistration(){
-        createUser = UserGenerator.randomUser();
-        String shortPassword = "qwe1";
+        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "qwe1", "Ivan");
 
         MainPage objMainPage = new MainPage(driver);
         objMainPage.openMainPage();
@@ -69,7 +69,7 @@ public class RegistrationTests extends BaseTest{
         objRegisterPage.waitRegisterPage();
         objRegisterPage.fillName(createUser.getName());
         objRegisterPage.fillEmail(createUser.getEmail());
-        objRegisterPage.fillPassword(shortPassword);
+        objRegisterPage.fillPassword(createUser.getPassword());
         objRegisterPage.clickRegisterButton();
         objRegisterPage.waitWrongPasswordMistake();
 

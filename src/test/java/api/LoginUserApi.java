@@ -1,6 +1,7 @@
 package api;
 
 import io.qameta.allure.Step;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import model.LoginUser;
 
@@ -16,6 +17,7 @@ public class LoginUserApi {
     public Response loginUser(LoginUser loginUser){
 
         Response response = given()
+                .contentType(ContentType.JSON)
                 .body(loginUser)
                 .when()
                 .post(LOGIN_PATH);

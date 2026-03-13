@@ -2,6 +2,7 @@ package api;
 
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import model.CreateUser;
 
@@ -10,14 +11,15 @@ import static org.hamcrest.Matchers.equalTo;
 
 public class CreateUserApi {
 
-    private final String CREATE_USER_PATH = "api/auth/register";
-    private final String DELETE_USER = "api/auth/user";
+    private final String CREATE_USER_PATH = "/api/auth/register";
+    private final String DELETE_USER = "/api/auth/user";
 
     @Step ("Создание пользователя")
     public Response createUser (CreateUser createUser){
         Allure.parameter("email", createUser.getEmail());
 
         Response response = given()
+                .contentType(ContentType.JSON)
                 .body(createUser)
                 .when()
                 .post(CREATE_USER_PATH);
