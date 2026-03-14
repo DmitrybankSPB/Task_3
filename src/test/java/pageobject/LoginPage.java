@@ -62,11 +62,6 @@ public class LoginPage {
         driver.findElement(RECOVER_PASSWORD).click();
     }
 
-    @Step ("Получаем URL страницы логина")
-    public String getLoginPageUrl(){
-        return driver.getCurrentUrl();
-    }
-
     @Step ("Проверяем, что кнопка Войти отображается")
     public boolean isEnterButtonDisplayed(){
         return driver.findElement(ENTER_BUTTON).isDisplayed();

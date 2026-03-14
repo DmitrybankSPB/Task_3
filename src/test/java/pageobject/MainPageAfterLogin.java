@@ -17,6 +17,8 @@ public class MainPageAfterLogin {
     private final By MAKE_ORDER = By.xpath(".//button[text()='Оформить заказ']");
     //Кнопка "Личный кабинет"
     private final By PERSONAL_CABINET = By.xpath(".//p[text()='Личный Кабинет']");
+    //Сообщение "Соберите бургер"
+    private final By COLLECT_BURGER = By.xpath(".//h1[text()='Соберите бургер']");
 
     public MainPageAfterLogin(WebDriver driver) {
         this.driver = driver;
@@ -36,6 +38,16 @@ public class MainPageAfterLogin {
     @Step("Нажимаем на кнопку Личный Кабинет")
     public void clickPersonalCabinetButon(){
         driver.findElement(PERSONAL_CABINET).click();
+    }
+
+    @Step ("Проверяем, что сообщение 'Соберите бургер' видимо")
+    public boolean isCollectBurgerDisplayed(){
+        return driver.findElement(COLLECT_BURGER).isDisplayed();
+    }
+
+    @Step ("Получаем текст сообщения о необходимости собрать бургер")
+    public String getCollectBurgerText(){
+        return driver.findElement(COLLECT_BURGER).getText();
     }
 
 }
