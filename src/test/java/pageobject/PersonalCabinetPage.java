@@ -8,7 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class ProfilePage {
+public class PersonalCabinetPage {
 
     public WebDriver driver;
     private WebDriverWait wait;
@@ -18,13 +18,20 @@ public class ProfilePage {
     //информация в личном кабинете
     private final By PERSONAL_INFO = By.xpath(".//p[text()='В этом разделе вы можете изменить свои персональные данные']");
 
-    public ProfilePage(WebDriver driver) {
+    public PersonalCabinetPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(7));
     }
 
     @Step("Ожидаем загрузку страницы Личного кабинета")
-    public void personalCabinetLoad(){
+    public void waitPersonalCabinetLoad(){
         wait.until(ExpectedConditions.visibilityOfElementLocated(PERSONAL_INFO));
     }
+
+    @Step ("Получаем текст информационного сообщения")
+    public String getPersonalInfoText(){
+        return driver.findElement(PERSONAL_INFO).getText();
+    }
+
+
 }

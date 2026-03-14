@@ -13,7 +13,10 @@ public class MainPageAfterLogin {
     private WebDriver driver;
     private WebDriverWait wait;
 
+    //кнопка "Оформить заказ"
     private final By MAKE_ORDER = By.xpath(".//button[text()='Оформить заказ']");
+    //Кнопка "Личный кабинет"
+    private final By PERSONAL_CABINET = By.xpath(".//p[text()='Личный Кабинет']");
 
     public MainPageAfterLogin(WebDriver driver) {
         this.driver = driver;
@@ -29,4 +32,10 @@ public class MainPageAfterLogin {
     public boolean isMakeOrderButtonDisplayed(){
         return driver.findElement(MAKE_ORDER).isDisplayed();
     }
+
+    @Step("Нажимаем на кнопку Личный Кабинет")
+    public void clickPersonalCabinetButon(){
+        driver.findElement(PERSONAL_CABINET).click();
+    }
+
 }

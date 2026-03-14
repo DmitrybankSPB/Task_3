@@ -41,7 +41,7 @@ public class LoginTests extends BaseTest {
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed());
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
    @Test
@@ -63,7 +63,7 @@ public class LoginTests extends BaseTest {
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed());
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
     @Test
@@ -92,7 +92,7 @@ public class LoginTests extends BaseTest {
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed());
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
     @Test
@@ -121,7 +121,7 @@ public class LoginTests extends BaseTest {
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed());
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
     @AfterEach
@@ -133,6 +133,4 @@ public class LoginTests extends BaseTest {
         }
 
     }
-
-
 }

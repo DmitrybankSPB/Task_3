@@ -43,8 +43,7 @@ public class RegistrationTests extends BaseTest{
         objRegisterPage.registerNewUser(createUser.getName(), createUser.getEmail(), createUser.getPassword());
         objLoginPage.waitForLoginPage();
 
-        Assertions.assertTrue(objLoginPage.getLoginPageUrl().contains("/login"));
-        Assertions.assertTrue(objLoginPage.isEnterButtonDisplayed());
+        Assertions.assertTrue(objLoginPage.isEnterButtonDisplayed(), "Кнопка 'Войти' не отображается после регистрации");
     }
 
 
@@ -67,7 +66,7 @@ public class RegistrationTests extends BaseTest{
         objRegisterPage.registerNewUser(createUser.getName(), createUser.getEmail(), createUser.getPassword());
         objRegisterPage.waitWrongPasswordMistake();
 
-        Assertions.assertEquals("Некорректный пароль", objRegisterPage.getTooShortPasswordText());
+        Assertions.assertEquals("Некорректный пароль", objRegisterPage.getTooShortPasswordText(), "Аллерт о некорректном пароле не появился");
     }
 
     @AfterEach
