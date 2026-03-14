@@ -51,6 +51,14 @@ public class RegisterPage {
         driver.findElement(REGISTRATION_BUTTON).click();
     }
 
+    @Step("Регистрируем нового пользователя")
+    public void registerNewUser(String name, String email, String password){
+        fillName(name);
+        fillEmail(email);
+        fillPassword(password);
+        clickRegisterButton();
+    }
+
     @Step ("Ожидаем загрузку страницы регистрации")
     public void waitRegisterPage(){
         wait.until(ExpectedConditions.visibilityOfElementLocated(REGISTRATION_BUTTON));

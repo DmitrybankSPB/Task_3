@@ -40,10 +40,7 @@ public class RegistrationTests extends BaseTest{
 
         RegisterPage objRegisterPage = new RegisterPage(driver);
         objRegisterPage.waitRegisterPage();
-        objRegisterPage.fillName(createUser.getName());
-        objRegisterPage.fillEmail(createUser.getEmail());
-        objRegisterPage.fillPassword(createUser.getPassword());
-        objRegisterPage.clickRegisterButton();
+        objRegisterPage.registerNewUser(createUser.getName(), createUser.getEmail(), createUser.getPassword());
         objLoginPage.waitForLoginPage();
 
         Assertions.assertTrue(objLoginPage.getLoginPageUrl().contains("/login"));
@@ -67,10 +64,7 @@ public class RegistrationTests extends BaseTest{
 
         RegisterPage objRegisterPage = new RegisterPage(driver);
         objRegisterPage.waitRegisterPage();
-        objRegisterPage.fillName(createUser.getName());
-        objRegisterPage.fillEmail(createUser.getEmail());
-        objRegisterPage.fillPassword(createUser.getPassword());
-        objRegisterPage.clickRegisterButton();
+        objRegisterPage.registerNewUser(createUser.getName(), createUser.getEmail(), createUser.getPassword());
         objRegisterPage.waitWrongPasswordMistake();
 
         Assertions.assertEquals("Некорректный пароль", objRegisterPage.getTooShortPasswordText());

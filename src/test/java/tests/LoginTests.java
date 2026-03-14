@@ -36,9 +36,7 @@ public class LoginTests extends BaseTest {
 
         LoginPage objLoginPage = new LoginPage(driver);
         objLoginPage.waitForLoginPage();
-        objLoginPage.fillEmail(createUser.getEmail());
-        objLoginPage.fillPassword(createUser.getPassword());
-        objLoginPage.clickEnterButton();
+        objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
@@ -60,9 +58,7 @@ public class LoginTests extends BaseTest {
 
         LoginPage objLoginPage = new LoginPage(driver);
         objLoginPage.waitForLoginPage();
-        objLoginPage.fillEmail(createUser.getEmail());
-        objLoginPage.fillPassword(createUser.getPassword());
-        objLoginPage.clickEnterButton();
+       objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
@@ -91,9 +87,7 @@ public class LoginTests extends BaseTest {
         objRegisterPage.clickEnterLink();
 
         objLoginPage.waitForLoginPage();
-        objLoginPage.fillEmail(createUser.getEmail());
-        objLoginPage.fillPassword(createUser.getPassword());
-        objLoginPage.clickEnterButton();
+        objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
@@ -122,9 +116,7 @@ public class LoginTests extends BaseTest {
         objRecoveryPage.clickEnterRecoveryButton();
 
         objLoginPage.waitForLoginPage();
-        objLoginPage.fillEmail(createUser.getEmail());
-        objLoginPage.fillPassword(createUser.getPassword());
-        objLoginPage.clickEnterButton();
+        objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
         MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();

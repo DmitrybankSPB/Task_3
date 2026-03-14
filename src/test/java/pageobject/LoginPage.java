@@ -45,6 +45,13 @@ public class LoginPage {
         driver.findElement(ENTER_BUTTON).click();
     }
 
+    @Step ("Логинимся с email и паролем")
+    public void loginWithEmailAndPassword(String email, String password){
+        fillEmail(email);
+        fillPassword(password);
+        clickEnterButton();
+    }
+
     @Step ("Нажимаем на ссылку Зарегистрироваться")
     public void clickRegistration() {
         driver.findElement(REGISTRATION).click();
