@@ -5,7 +5,6 @@ import api.LoginUserApi;
 import io.restassured.response.Response;
 import model.CreateUser;
 import model.LoginUser;
-import org.aspectj.lang.annotation.Before;
 import org.junit.jupiter.api.*;
 import pageobject.*;
 
@@ -46,7 +45,8 @@ public class LoginTests extends BaseTest {
         objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(),
+                "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
    @Test
@@ -61,7 +61,8 @@ public class LoginTests extends BaseTest {
         objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(),
+                "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
     @Test
@@ -83,7 +84,8 @@ public class LoginTests extends BaseTest {
         objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(),
+                "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
     @Test
@@ -105,7 +107,8 @@ public class LoginTests extends BaseTest {
         objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
-        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
+        Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(),
+                "Кнопка 'Оформить заказ' не отображается после логина");
     }
 
     @AfterEach

@@ -19,6 +19,12 @@ public class MainPageAfterLogin {
     private final By PERSONAL_CABINET = By.xpath(".//p[text()='Личный Кабинет']");
     //Сообщение "Соберите бургер"
     private final By COLLECT_BURGER = By.xpath(".//h1[text()='Соберите бургер']");
+    //кнопка "Булки"
+    private final By BUNS = By.xpath("//span[text()='Булки']/parent::div");
+    //кнопка "Соусы"
+    private final By SAUCES = By.xpath(".//span[text()='Соусы']/parent::div");
+    //кнопка "Начинки"
+    private final By FILLINGS = By.xpath(".//span[text()='Начинки']/parent::div");
 
     public MainPageAfterLogin(WebDriver driver) {
         this.driver = driver;
@@ -48,6 +54,42 @@ public class MainPageAfterLogin {
     @Step ("Получаем текст сообщения о необходимости собрать бургер")
     public String getCollectBurgerText(){
         return driver.findElement(COLLECT_BURGER).getText();
+    }
+
+    @Step("Проверяем, что вкладка 'Булки' активна")
+    public boolean isBunsTabActive(){
+        return driver.findElement(BUNS).getAttribute("class").contains("tab_tab_type_current");
+    }
+
+    @Step("Ждем пока вкладка 'Булки' загрузится")
+    public void waitBunsLoad(){
+        wait.until(ExpectedConditions.attributeContains(driver.findElement(BUNS),
+                "class", "tab_tab_type_current"));
+    }
+
+    @Step("Проверяем, что вкладка 'Соусы' активна")
+    public boolean isSaucesTabActive(){
+        return driver.findElement(SAUCES).getAttribute("class").contains("tab_tab_type_current");
+    }
+
+    @Step("Проверяем, что вкладка 'Начинки' активна")
+    public boolean isFillingsTabActive(){
+        return driver.findElement(FILLINGS).getAttribute("class").contains("tab_tab_type_current");
+    }
+
+    @Step ("Выбираем раздел булки")
+    public void clickBuns() {
+        driver.findElement(BUNS).click();
+    }
+
+    @Step ("Выбираем раздел Соусы")
+    public void clickSauces() {
+        driver.findElement(SAUCES).click();
+    }
+
+    @Step ("Выбираем раздел Начинки")
+    public void clickFillings(){
+        driver.findElement(FILLINGS).click();
     }
 
 }
