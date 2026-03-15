@@ -13,8 +13,6 @@ public class RecoveryPage {
     public WebDriver driver;
     private WebDriverWait wait;
 
-    //поле ввода "Email"
-    private final By EMAIL = By.xpath(".//label[text()='Email']/following-sibling::input");
     //кнопка "Восстановить"
     private final By RECOVER = By.xpath(".//button[text()='Восстановить']");
     //кнопка "Войти" через "Восстановить пароль"

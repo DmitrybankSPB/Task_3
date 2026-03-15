@@ -7,7 +7,6 @@ import io.restassured.response.Response;
 import model.CreateUser;
 
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.equalTo;
 
 public class CreateUserApi {
 
@@ -24,19 +23,6 @@ public class CreateUserApi {
                 .when()
                 .post(CREATE_USER_PATH);
         return response;
-    }
-
-    @Step ("Проверка создания пользователя (success: true) и статус код (200)")
-    public void checkSuccessTrueAndCorrectStatusCode(Response response){
-        response.then().assertThat().body("success", equalTo(true))
-                .and().statusCode(200);
-    }
-
-    @Step ("Получение accessToken пользователя")
-    public String getAccessTokenOfUser(Response response){
-        String accessToken = response.then().statusCode(200)
-                .extract().body().path("accessToken");
-        return accessToken;
     }
 
     @Step ("Удаление пользователя по accessToken")
