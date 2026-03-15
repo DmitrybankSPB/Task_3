@@ -5,10 +5,7 @@ import api.LoginUserApi;
 import io.restassured.response.Response;
 import model.CreateUser;
 import model.LoginUser;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import pageobject.LoginPage;
 import pageobject.MainPage;
 import pageobject.RegisterPage;
@@ -21,25 +18,31 @@ public class RegistrationTests extends BaseTest{
     private String accessToken;
     private CreateUser createUser;
     private LoginUser loginUser;
+    private RegisterPage objRegisterPage;
+    private LoginPage objLoginPage;
 
-
-    @Test
-    @DisplayName("Проверка регистрации нового пользователя")
-    public void registration(){
-
-        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "Password123", "Ivan");
-
+    @BeforeEach
+    public void navigateToRegisterPage(){
         MainPage objMainPage = new MainPage(driver);
         objMainPage.openMainPage();
         objMainPage.waitMainPageLoad();
         objMainPage.clickPersonalCabinet();
 
-        LoginPage objLoginPage = new LoginPage(driver);
+        objLoginPage = new LoginPage(driver);
         objLoginPage.waitForLoginPage();
         objLoginPage.clickRegistration();
 
-        RegisterPage objRegisterPage = new RegisterPage(driver);
+        objRegisterPage = new RegisterPage(driver);
         objRegisterPage.waitRegisterPage();
+    }
+
+    @Test
+    @DisplayName("Проверка регистрации нового пользователя")
+    public void registration(){
+
+        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru",
+                "Password123", "Ivan");
+
         objRegisterPage.registerNewUser(createUser.getName(), createUser.getEmail(), createUser.getPassword());
         objLoginPage.waitForLoginPage();
 
@@ -50,19 +53,9 @@ public class RegistrationTests extends BaseTest{
     @Test
     @DisplayName("Проверяем ошибку короткого пароля")
     public void tooShortPasswordRegistration(){
-        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "qwe1", "Ivan");
+        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru",
+                "qwe1", "Ivan");
 
-        MainPage objMainPage = new MainPage(driver);
-        objMainPage.openMainPage();
-        objMainPage.waitMainPageLoad();
-        objMainPage.clickPersonalCabinet();
-
-        LoginPage objLoginPage = new LoginPage(driver);
-        objLoginPage.waitForLoginPage();
-        objLoginPage.clickRegistration();
-
-        RegisterPage objRegisterPage = new RegisterPage(driver);
-        objRegisterPage.waitRegisterPage();
         objRegisterPage.registerNewUser(createUser.getName(), createUser.getEmail(), createUser.getPassword());
         objRegisterPage.waitWrongPasswordMistake();
 

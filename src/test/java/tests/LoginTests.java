@@ -5,10 +5,8 @@ import api.LoginUserApi;
 import io.restassured.response.Response;
 import model.CreateUser;
 import model.LoginUser;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.aspectj.lang.annotation.Before;
+import org.junit.jupiter.api.*;
 import pageobject.*;
 
 import java.util.UUID;
@@ -20,25 +18,32 @@ public class LoginTests extends BaseTest {
     private LoginUserApi loginUserApi = new LoginUserApi();
     private CreateUser createUser;
     private LoginUser loginUser;
+    private MainPage objMainPage;
+    private LoginPage objLoginPage;
+    private MainPageAfterLogin objMainPageAfterLogin;
 
-    @Test
-    @DisplayName("Вход по кнопке Войти в аккаунт на главной")
-    public void loginWithEnterToAccount() {
 
+    @BeforeEach
+    public void createUserAndOpenMainPage(){
         createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "Password123", "Ivan");
         createUserApi.createUser(createUser);
         loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword());
 
-        MainPage objMainPage = new MainPage(driver);
+        objMainPage = new MainPage(driver);
         objMainPage.openMainPage();
         objMainPage.waitMainPageLoad();
+    }
+
+    @Test
+    @DisplayName("Вход по кнопке Войти в аккаунт на главной")
+    public void loginWithEnterToAccount() {
         objMainPage.clickLogInToAccount();
 
-        LoginPage objLoginPage = new LoginPage(driver);
+        objLoginPage = new LoginPage(driver);
         objLoginPage.waitForLoginPage();
         objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
-        MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
+        objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
         Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
@@ -47,20 +52,13 @@ public class LoginTests extends BaseTest {
    @Test
     @DisplayName("Вход через кнопку Личный кабинет")
     public void logWithPersonalAccountButton() {
-        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "Password123", "Ivan");
-        createUserApi.createUser(createUser);
-        loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword());
-
-        MainPage objMainPage = new MainPage(driver);
-        objMainPage.openMainPage();
-        objMainPage.waitMainPageLoad();
         objMainPage.clickPersonalCabinet();
 
-        LoginPage objLoginPage = new LoginPage(driver);
+        objLoginPage = new LoginPage(driver);
         objLoginPage.waitForLoginPage();
-       objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
+        objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
-        MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
+        objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
         Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
@@ -69,16 +67,9 @@ public class LoginTests extends BaseTest {
     @Test
     @DisplayName("Вход через кнопку в форме регистрации")
     public void logWithButtonInRegisterForm() {
-        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "Password123", "Ivan");
-        createUserApi.createUser(createUser);
-        loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword());
-
-        MainPage objMainPage = new MainPage(driver);
-        objMainPage.openMainPage();
-        objMainPage.waitMainPageLoad();
         objMainPage.clickPersonalCabinet();
 
-        LoginPage objLoginPage = new LoginPage(driver);
+        objLoginPage = new LoginPage(driver);
         objLoginPage.waitForLoginPage();
         objLoginPage.clickRegistration();
 
@@ -89,7 +80,7 @@ public class LoginTests extends BaseTest {
         objLoginPage.waitForLoginPage();
         objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
-        MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
+        objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
         Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
@@ -98,16 +89,9 @@ public class LoginTests extends BaseTest {
     @Test
     @DisplayName("Вход через кнопку в форме восстановления пароля")
     public void logWithRecoveryFormEnterButton(){
-        createUser = new CreateUser("user" + UUID.randomUUID() + "@mail.ru", "Password123", "Ivan");
-        createUserApi.createUser(createUser);
-        loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword());
-
-        MainPage objMainPage = new MainPage(driver);
-        objMainPage.openMainPage();
-        objMainPage.waitMainPageLoad();
         objMainPage.clickPersonalCabinet();
 
-        LoginPage objLoginPage = new LoginPage(driver);
+        objLoginPage = new LoginPage(driver);
         objLoginPage.waitForLoginPage();
         objLoginPage.clickRecoverPassword();
 
@@ -118,7 +102,7 @@ public class LoginTests extends BaseTest {
         objLoginPage.waitForLoginPage();
         objLoginPage.loginWithEmailAndPassword(createUser.getEmail(), createUser.getPassword());
 
-        MainPageAfterLogin objMainPageAfterLogin = new MainPageAfterLogin(driver);
+        objMainPageAfterLogin = new MainPageAfterLogin(driver);
         objMainPageAfterLogin.waitMainPageAfterLoginLoad();
 
         Assertions.assertTrue(objMainPageAfterLogin.isMakeOrderButtonDisplayed(), "Кнопка 'Оформить заказ' не отображается после логина");
